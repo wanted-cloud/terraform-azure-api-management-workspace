@@ -26,14 +26,56 @@ content: |-
   {{ .Resources }}
 
   ## Usage
-  
+
   > For more detailed examples navigate to `examples` folder of this repository.
+
+  This module provisions an Azure API Management **Workspace** and its workspace-scoped sub-resources on top of an existing parent Azure API Management service. Use it per team or per tenant to give independent groups their own isolated API catalog, policies, named values, certificates and API version sets while sharing a single APIM control plane.
+
+  ### When to use this module
+
+  - You operate a multi-tenant or multi-team APIM platform and want catalog isolation without standing up a new APIM service per team.
+  - You want workspace-scoped RBAC so each team can self-serve APIs, named values and policy fragments without touching service-wide configuration.
+
+  ### Requirements on the parent APIM service
+
+  Azure API Management Workspaces require the **Classic Premium** SKU on the parent `azurerm_api_management`. Workspaces are not supported on Consumption, Developer, Basic, Standard or the v2 SKUs. Pass the parent service ID via the `api_management_id` input.
+
+  ### What lives here vs. what lives in the service module
+
+  This module wraps every workspace-scoped resource currently exposed by the azurerm provider:
+
+  - `azurerm_api_management_workspace` (the workspace itself)
+  - `azurerm_api_management_workspace_policy`
+  - `azurerm_api_management_workspace_policy_fragment`
+  - `azurerm_api_management_workspace_named_value`
+  - `azurerm_api_management_workspace_certificate`
+  - `azurerm_api_management_workspace_api_version_set`
+  - `azurerm_role_assignment` scoped at the workspace ID
+
+  The following resources do **not** have workspace-scoped variants in the azurerm provider yet and must be created in the parent **service** module (e.g. `terraform-azure-api-management`) against the parent APIM:
+
+  - Backends (`azurerm_api_management_backend`)
+  - Products (`azurerm_api_management_product`)
+  - Subscriptions, groups and tags
+
+  Track upstream additions via the [terraform-provider-azurerm issues list](https://github.com/hashicorp/terraform-provider-azurerm/issues).
+
+  ### Workspace RBAC
+
+  Use the `role_assignments` input to grant teams workspace-scoped permissions. Built-in role names commonly used here include:
+
+  - `API Management Workspace Contributor`
+  - `API Management Workspace Reader`
+  - `API Management Workspace API Developer`
+  - `API Management Workspace API Product Manager`
+
+  See the [with-rbac example](./examples/with-rbac/main.tf) for the exact shape.
 
   Module was also published via Terraform Registry and can be used as a module from the registry.
 
   ```hcl
   module "example" {
-    source  = "wanted-cloud/..."
+    source  = "wanted-cloud/api-management-workspace/azure"
     version = "x.y.z"
   }
   ```
@@ -44,6 +86,14 @@ content: |-
 
   ```hcl
   {{ include "./examples/base/main.tf" }}
+  ```
+
+  ### RBAC usage example
+
+  Granting a team workspace-scoped permissions:
+
+  ```hcl
+  {{ include "./examples/with-rbac/main.tf" }}
   ```
   ## Contributing
 
