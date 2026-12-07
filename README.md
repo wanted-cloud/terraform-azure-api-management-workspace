@@ -19,13 +19,13 @@ The following requirements are needed by this module:
 
 - <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (>= 1.11)
 
-- <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (>=4.65.0)
+- <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (5.7.0)
 
 ## Providers
 
 The following providers are used by this module:
 
-- <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) (4.75.0)
+- <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) (5.7.0)
 
 ## Required Inputs
 
@@ -243,13 +243,13 @@ Description: The name of the Azure API Management workspace.
 
 The following resources are used by this module:
 
-- [azurerm_api_management_workspace.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management_workspace) (resource)
-- [azurerm_api_management_workspace_api_version_set.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management_workspace_api_version_set) (resource)
-- [azurerm_api_management_workspace_certificate.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management_workspace_certificate) (resource)
-- [azurerm_api_management_workspace_named_value.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management_workspace_named_value) (resource)
-- [azurerm_api_management_workspace_policy.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management_workspace_policy) (resource)
-- [azurerm_api_management_workspace_policy_fragment.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management_workspace_policy_fragment) (resource)
-- [azurerm_role_assignment.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) (resource)
+- [azurerm_api_management_workspace.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/api_management_workspace) (resource)
+- [azurerm_api_management_workspace_api_version_set.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/api_management_workspace_api_version_set) (resource)
+- [azurerm_api_management_workspace_certificate.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/api_management_workspace_certificate) (resource)
+- [azurerm_api_management_workspace_named_value.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/api_management_workspace_named_value) (resource)
+- [azurerm_api_management_workspace_policy.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/api_management_workspace_policy) (resource)
+- [azurerm_api_management_workspace_policy_fragment.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/api_management_workspace_policy_fragment) (resource)
+- [azurerm_role_assignment.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/role_assignment) (resource)
 
 ## Usage
 
